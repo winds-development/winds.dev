@@ -293,34 +293,6 @@
             position: relative;
         }
 
-        .nav-controls {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
-
-        .music-toggle-btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            height: 42px;
-            padding: 0 14px;
-            border: 1px solid rgba(168, 85, 247, 0.4);
-            border-radius: 10px;
-            cursor: pointer;
-            background: rgba(19, 15, 43, 0.7);
-            color: #f1e8ff;
-            font-size: 13px;
-            font-weight: 700;
-            transition: all 0.3s ease;
-        }
-
-        .music-toggle-btn:hover {
-            border-color: #c084fc;
-            background: rgba(126, 34, 206, 0.35);
-            box-shadow: 0 0 15px rgba(168, 85, 247, 0.4);
-        }
-
         .logo-text {
             font-size: 26px;
             font-weight: 900;
@@ -934,7 +906,6 @@
         @media (max-width: 768px) {
             .hero h2 { font-size: 2.5rem; }
             .chat-box { width: 88vw; right: 6vw; }
-            .music-label { display: none; }
         }
     </style>
 </head>
@@ -993,18 +964,11 @@
             <nav>
                 <div class="logo-text">W<span class="red-letter">I</span>NDS</div>
 
-                <div class="nav-controls">
-                    <button type="button" class="music-toggle-btn" id="musicToggleBtn" onclick="toggleMusic()" title="Play/Pause Song">
-                        <span id="musicIcon">▶️</span>
-                        <span class="music-label" id="musicText">Play Song</span>
-                    </button>
-
-                    <button class="dots-menu-btn" id="menuToggleBtn" onclick="toggleNavMenu(event)" title="Toggle Menu">
-                        <span></span>
-                        <span></span>
-                        <span></span>
-                    </button>
-                </div>
+                <button class="dots-menu-btn" id="menuToggleBtn" onclick="toggleNavMenu(event)" title="Toggle Menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
 
                 <ul class="nav-links" id="navLinksDropdown">
                     <li><a href="#home" class="active" onclick="closeNavMenu()">Home</a></li>
@@ -1256,28 +1220,7 @@
     <!-- SCRIPT CONTROLLERS -->
     <script>
         const bgMusic = document.getElementById('bg-music');
-        bgMusic.volume = 0.5; // Default volume 50% (0.0 to 1.0)
-
-        function updateMusicUI(isPlaying) {
-            const icon = document.getElementById('musicIcon');
-            const text = document.getElementById('musicText');
-            if (isPlaying) {
-                icon.innerText = '⏸️';
-                text.innerText = 'Pause';
-            } else {
-                icon.innerText = '▶️';
-                text.innerText = 'Play Song';
-            }
-        }
-
-        function toggleMusic() {
-            if (bgMusic.paused) {
-                bgMusic.play().then(() => updateMusicUI(true)).catch(() => {});
-            } else {
-                bgMusic.pause();
-                updateMusicUI(false);
-            }
-        }
+        bgMusic.volume = 0.5;
 
         window.addEventListener('DOMContentLoaded', () => {
             setTimeout(() => {
@@ -1319,8 +1262,7 @@
             badge.innerText = `👋 Welcome, ${sName} | Source: ${sClass}`;
             badge.style.display = 'inline-block';
 
-            // Start song smoothly when user enters website
-            bgMusic.play().then(() => updateMusicUI(true)).catch(() => {});
+            bgMusic.play().catch(() => {});
             
             const fScreen = document.getElementById('form-screen');
             fScreen.style.opacity = '0';
@@ -1444,4 +1386,4 @@
         }
     </script>
 </body>
-                                            </html>
+</html>
